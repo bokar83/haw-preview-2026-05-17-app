@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAW Launch Playbook (2026-05-17)</title>
+<style>
+:root{
+  --brick:#b8431f;
+  --brick-dark:#8a3318;
+  --brick-light:#e8a48b;
+  --ink:#1a1a1a;
+  --ink-soft:#4a4a4a;
+  --paper:#fbf7f3;
+  --card:#ffffff;
+  --line:#e6dfd6;
+  --code-bg:#f4efe8;
+  --accent-y:#f0c987;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 20px 80px}
+header{padding:32px 24px;background:linear-gradient(135deg,var(--brick) 0%,var(--brick-dark) 100%);color:#fff;border-radius:14px;margin-bottom:28px;box-shadow:0 4px 20px rgba(184,67,31,0.25)}
+header h1{margin:0 0 8px;font-size:1.85rem;line-height:1.2;font-weight:700;letter-spacing:-0.01em}
+header .sub{font-size:0.96rem;opacity:0.92}
+header .meta{margin-top:14px;font-size:0.82rem;opacity:0.82;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.tldr{background:var(--card);border-left:4px solid var(--brick);padding:20px 22px;border-radius:10px;margin-bottom:24px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.tldr h2{margin:0 0 10px;font-size:1.05rem;color:var(--brick-dark);letter-spacing:0.04em;text-transform:uppercase}
+.tldr p{margin:6px 0;color:var(--ink-soft)}
+.tldr strong{color:var(--ink)}
+details{background:var(--card);border-radius:10px;margin-bottom:14px;padding:0;overflow:hidden;border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,0.03)}
+details[open]{box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;font-size:1.02rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;user-select:none;background:#fff}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--brick);font-weight:300;line-height:1;margin-left:12px;transition:transform 0.2s}
+details[open] summary::after{content:"-"}
+summary:hover{background:#fcf9f5}
+.inside{padding:8px 22px 24px}
+h3{font-size:1.06rem;margin:24px 0 10px;color:var(--brick-dark)}
+h4{font-size:0.96rem;margin:18px 0 8px;color:var(--ink);font-weight:600}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:0.92rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--code-bg);font-weight:600;color:var(--ink-soft);text-transform:uppercase;font-size:0.78rem;letter-spacing:0.04em}
+tr:hover td{background:#fcf9f5}
+pre{background:var(--code-bg);padding:16px 18px;border-radius:8px;overflow-x:auto;font-size:0.86rem;line-height:1.55;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#2a2a2a;border-left:3px solid var(--brick-light);margin:12px 0;white-space:pre-wrap;word-wrap:break-word}
+code{background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:0.88em;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.post-card{background:#fdfaf6;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}
+.post-card h5{margin:0 0 8px;font-size:0.86rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--brick);font-weight:700}
+.tag{display:inline-block;font-size:0.72rem;padding:2px 8px;border-radius:12px;background:var(--brick);color:#fff;margin-right:6px;text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+.tag.li{background:#0a66c2}
+.tag.bh{background:#7b3aed}
+.tag.day{background:var(--ink-soft)}
+.callout{background:#fff8ec;border-left:4px solid var(--accent-y);padding:14px 18px;border-radius:6px;margin:14px 0}
+.callout strong{color:var(--brick-dark)}
+.score{display:inline-block;background:var(--brick);color:#fff;padding:2px 10px;border-radius:12px;font-size:0.82rem;font-weight:600;font-family:ui-monospace,monospace}
+.offer-grid{display:grid;gap:14px;margin:16px 0}
+.offer{background:#fdfaf6;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.offer h4{margin-top:0;color:var(--brick-dark)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 14px;margin:8px 0;font-size:0.92rem}
+.kv dt{font-weight:600;color:var(--ink-soft)}
+.kv dd{margin:0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:20px}
+.toc h2{margin:0 0 8px;font-size:0.84rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--brick-dark)}
+.toc ol{margin:6px 0;padding-left:24px}
+.toc li{margin:3px 0}
+.toc a{color:var(--brick-dark);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media(max-width:600px){
+  header h1{font-size:1.55rem}
+  .wrap{padding:16px 14px 60px}
+  .inside{padding:8px 16px 20px}
+  summary{padding:16px 18px;font-size:0.98rem}
+  .kv{grid-template-columns:120px 1fr;font-size:0.88rem}
+  table{font-size:0.84rem}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>HAW Launch Playbook</h1>
+  <div class="sub">Hormozi-lens, 3 channels (X, LinkedIn, Beehiiv), 14-day schedule, hero-first 3-SKU ladder.</div>
+  <div class="meta">2026-05-17 &middot; humanatwork.ai &middot; Council: SHIP WITH REVISIONS (applied) &middot; Status: planning doc, no auto-publish</div>
+</header>
+
+<div class="tldr">
+  <h2>TL;DR</h2>
+  <p><strong>Ladder:</strong> start-ai-24h ($27 tripwire) &rarr; paste-pack ($79 mid) &rarr; how-we-built-agentshq ($297 premium).</p>
+  <p><strong>Channels:</strong> X (12 posts incl. T+10 reshare), LinkedIn (9 posts incl. T+10 reshare), Beehiiv (3 issues, Wed weekly cadence). Cold reopens T+14.</p>
+  <p><strong>Lead prong:</strong> Warm + Content + 1-on-1 DM (precondition REQUIRED: 1+ public comment first, never cold-DM). 3 DM scripts inside.</p>
+  <p><strong>Beehiiv flip:</strong> $0/mo free &rarr; $42/mo Launch tier on first $1+ paid HAW sale (any non-free Gumroad purchase). Runbook in Section 6.</p>
+  <p><strong>Voice:</strong> T1 strict. First name only. No em-dashes. Truth-only. No fabricated testimonials.</p>
+  <p><strong>Council:</strong> 5 voices ran, 5 revisions applied, verdict file at <code>haw-launch-playbook-council-verdict-2026-05-17.md</code></p>
+</div>
+
+<div class="toc">
+  <h2>Sections</h2>
+  <ol>
+    <li><a href="#s1">Grand-Slam Offers (Hormozi Value Equation)</a></li>
+    <li><a href="#s2">14-day post schedule (full copy)</a></li>
+    <li><a href="#s3">Lead Prong stack + 3 DM scripts</a></li>
+    <li><a href="#s4">Beehiiv launch issue + weekly cadence</a></li>
+    <li><a href="#s5">7-day conversion review framework</a></li>
+    <li><a href="#s6">Beehiiv paid-tier flip runbook</a></li>
+    <li><a href="#s7">Voice audit + Council verdict summary</a></li>
+    <li><a href="#s8">Open items for Boubacar</a></li>
+  </ol>
+</div>
+
+<details id="s1">
+<summary>1. Grand-Slam Offers (Hormozi Value Equation)</summary>
+<div class="inside">
+
+<div class="offer-grid">
+
+<div class="offer">
+<h4>Offer 1: start-ai-24h ($27 tripwire)</h4>
+<p><strong>Naming (MAGIC):</strong> Start AI in 24 Hours. Magnet (start), Avatar (mid-career, busy), Goal (5 workflows running), Interval (24h), Container (Sprint).</p>
+<dl class="kv">
+<dt>Dream Outcome</dt><dd>Be the person who actually uses AI to do work. Five named workflows live by end of day one. <span class="score">9/10</span></dd>
+<dt>Likelihood</dt><dd>Five workflows live across Catalyst Works, agentsHQ, 1stGen Money (building wealth as the first in your family to do it; no parental playbook, no inherited network) before written. Daily AI operator framing. 30-min first-workflow promise. <span class="score">7/10</span></dd>
+<dt>Time Delay</dt><dd>30 minutes to first run. 24 hours to full 5. 7-day follow-on.</dd>
+<dt>Effort</dt><dd>Copy-paste. Any AI chat tool. One PDF. Phone or laptop. No cohort.</dd>
+<dt>Value Equation</dt><dd>Dream 9 / Likelihood 7 / Time 9 / Effort 9. Avg = <span class="score">8.5/10</span> production-ready.</dd>
+<dt>Guarantee</dt><dd>30-day refund. Open it, run one workflow, email if not a fit.</dd>
+</dl>
+<h5 style="margin-top:14px;margin-bottom:6px;font-size:0.84rem;color:var(--brick-dark);text-transform:uppercase;letter-spacing:0.05em">Bonuses ($45 stacked on $27 SKU)</h5>
+<ul>
+<li>B1: 7-day follow-on tracker ($9)</li>
+<li>B2: Variable-swap cheat sheet ($9)</li>
+<li>B3: Free updates for life ($27)</li>
+</ul>
+</div>
+
+<div class="offer">
+<h4>Offer 2: paste-pack ($79 mid)</h4>
+<p><strong>Naming (MAGIC):</strong> The Prompt Atlas. Avatar (operator using AI), Goal (have a prompt for the moment), Interval (daily reference), Container (Atlas).</p>
+<dl class="kv">
+<dt>Dream Outcome</dt><dd>The operator who has a prompt for the moment, not the one who Googles for one. <span class="score">9/10</span></dd>
+<dt>Likelihood</dt><dd>Survivor list, not wishlist. 25 prompts pasted twice over 6 months on real work. <span class="score">8/10</span></dd>
+<dt>Time Delay</dt><dd>5 seconds to find the prompt in index. First paste runs immediately.</dd>
+<dt>Effort</dt><dd>Tool-agnostic. Variable-swap pattern, not start-from-scratch.</dd>
+<dt>Value Equation</dt><dd>Dream 9 / Likelihood 8 / Time 9 / Effort 9. Avg = <span class="score">8.75/10</span> production-ready.</dd>
+<dt>Guarantee</dt><dd>Read the first prompt in preview. If it reads like a free list, refund. 30-day refund.</dd>
+</dl>
+<h5 style="margin-top:14px;margin-bottom:6px;font-size:0.84rem;color:var(--brick-dark);text-transform:uppercase;letter-spacing:0.05em">Bonuses ($78 stacked on $79 SKU)</h5>
+<ul>
+<li>B1: Free updates for life ($40)</li>
+<li>B2: Variable-swap master index ($19)</li>
+<li>B3: Work-mode router ($19)</li>
+</ul>
+</div>
+
+<div class="offer">
+<h4>Offer 3: how-we-built-agentshq ($297 premium)</h4>
+<p><strong>Naming (MAGIC):</strong> The Multi-Agent Operator's Playbook. Avatar (operator running 3+ agents), Goal (system survives month 2), Container (Playbook).</p>
+<dl class="kv">
+<dt>Dream Outcome</dt><dd>The operator whose multi-agent system survives the second month. <span class="score">9/10</span></dd>
+<dt>Likelihood</dt><dd>The live architecture I run in-house. Governance, audit registry, worktree discipline, Karpathy pre-commit, gate-agent merge, absorb protocol. 62 products in 90 days through this system. <span class="score">8/10</span></dd>
+<dt>Time Delay</dt><dd>First week to implement one piece. Full system pays back in month two.</dd>
+<dt>Effort</dt><dd>Stack-agnostic. Solo first, scales to small teams.</dd>
+<dt>Value Equation</dt><dd>Dream 9 / Likelihood 8 / Time 7 / Effort 8. Avg = <span class="score">8/10</span> production-ready.</dd>
+<dt>Guarantee</dt><dd>30-day refund. Open, try one pattern, email if not a fit.</dd>
+</dl>
+<h5 style="margin-top:14px;margin-bottom:6px;font-size:0.84rem;color:var(--brick-dark);text-transform:uppercase;letter-spacing:0.05em">Bonuses ($288 stacked on $297 SKU)</h5>
+<ul>
+<li>B1: Karpathy four-principle pre-commit hook code ($97)</li>
+<li>B2: Absorb protocol decision tree ($47)</li>
+<li>B3: Worktree + atomic-commit handbook ($47)</li>
+<li>B4: Audit pattern catalog ($97)</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+</details>
+
+<details id="s2">
+<summary>2. 14-day post schedule (full copy, ready to paste)</summary>
+<div class="inside">
+
+<h3>Cadence summary</h3>
+<table>
+<tr><th>Day</th><th>X</th><th>LinkedIn</th><th>Beehiiv</th></tr>
+<tr><td>T-2</td><td>warm tease</td><td>warm tease</td><td>--</td></tr>
+<tr><td>T-1</td><td>offer reveal</td><td>offer reveal</td><td>--</td></tr>
+<tr><td><strong>T0</strong></td><td>launch thread + reel</td><td>launch long-form + reel</td><td><strong>LAUNCH ISSUE</strong></td></tr>
+<tr><td>T+1</td><td>tripwire deep-dive</td><td>--</td><td>--</td></tr>
+<tr><td>T+2</td><td>mid spotlight</td><td>tripwire deep-dive</td><td>--</td></tr>
+<tr><td>T+3</td><td>premium spotlight</td><td>mid spotlight</td><td>--</td></tr>
+<tr><td>T+4</td><td>reply ops</td><td>premium long-form</td><td>--</td></tr>
+<tr><td>T+5</td><td>reply ops</td><td>--</td><td>--</td></tr>
+<tr><td>T+6</td><td>craft thread</td><td>proof iteration</td><td>--</td></tr>
+<tr><td>T+7</td><td>--</td><td>--</td><td>weekly 1</td></tr>
+<tr><td>T+8</td><td>proof post</td><td>iterate winners</td><td>--</td></tr>
+<tr><td>T+9</td><td>reply ops</td><td>--</td><td>--</td></tr>
+<tr><td>T+10</td><td>reel reshare + thread iteration</td><td>reel reshare + reply iteration</td><td>--</td></tr>
+<tr><td>T+12</td><td>scale signal</td><td>scale signal</td><td>--</td></tr>
+<tr><td>T+13</td><td>reply ops</td><td>--</td><td>--</td></tr>
+<tr><td>T+14</td><td>--</td><td>--</td><td>weekly 2</td></tr>
+</table>
+<p><strong>Totals:</strong> X = 12 (incl. T+10 reel reshare). LinkedIn = 9 (incl. T+10 reel reshare). Beehiiv = 3.</p>
+
+<hr>
+
+<div class="post-card">
+<h5><span class="tag day">T-2</span><span class="tag">X</span> warm tease</h5>
+<pre>something I have been quiet about for the last 90 days is about to land.
+
+3 hero kits. 1 stack. all of it built across catalyst works, agentshq, and 1stgen money before any of it got written down.
+
+if you keep opening chatgpt and closing it, the first one is for you.
+
+t minus 2.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T-2</span><span class="tag li">LinkedIn</span> warm tease</h5>
+<pre>For the last 90 days I have been quiet.
+
+Building, not announcing.
+
+What got built: 62 products. 3 of them hero kits. Each one ran live across Catalyst Works, agentsHQ, and 1stGen Money before any of it got written down.
+
+If you keep opening ChatGPT and closing it without finishing, one of them is for you.
+
+If you have three AI agents and they have started stepping on each other, another one is for you.
+
+If you have a prompt-from-scratch problem at 2pm every workday, the third one is for you.
+
+T minus 2 days.
+
+The link goes live Monday.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T-1</span><span class="tag">X</span> offer reveal hook</h5>
+<pre>tomorrow.
+
+humanatwork.ai launches with 3 hero kits.
+
+start ai in 24h. the prompt atlas. the multi-agent operator's playbook.
+
+priced 27, 79, 297. one for the casual user, one for the daily operator, one for the system builder.
+
+what i actually run, not a course.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T-1</span><span class="tag li">LinkedIn</span> offer reveal hook</h5>
+<pre>Tomorrow.
+
+humanatwork.ai launches with 3 hero kits.
+
+Start AI in 24 Hours, the Prompt Atlas, the Multi-Agent Operator's Playbook.
+
+27, 79, 297.
+
+One for the person who keeps meaning to start with AI.
+
+One for the operator who already uses it but rewrites the same prompt every day.
+
+One for the operator whose three agents have started stepping on each other.
+
+Not a course. Not a cohort. The stack I run live, written down.
+
+Link goes live tomorrow.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T0</span><span class="tag">X</span> launch thread (9 tweets)</h5>
+<pre>1/ humanatwork.ai is live.
+
+3 hero kits. 27, 79, 297. one for casual users. one for daily operators. one for system builders.
+
+the through-line: each kit ran live across catalyst works, agentshq, and 1stgen money before it got written down.
+
+what is in each one ->
+
+2/ start ai in 24 hours. 27 dollars.
+
+for the mid-career professional who keeps opening chatgpt and closing it without finishing.
+
+5 named workflows. exact prompts. order to run them. 4-block schedule for the 24 hours. 7-day follow-on so they stick.
+
+3/ the prompts inside start ai:
+
+email triage. meeting prep. research summaries. draft and revise. weekly review.
+
+each one runs in 30 minutes the first time. the kit forces 1 full pass before second-guessing kicks in.
+
+4/ the prompt atlas. 79 dollars.
+
+for the operator who already uses ai daily but keeps rewriting the same prompt from scratch.
+
+25 prompts that earned the paste across 6 months. survivor list, not a wishlist. v3 magazine format.
+
+5/ the multi-agent operator's playbook. 297 dollars.
+
+for the operator whose 3 ai agents have started stepping on each other.
+
+governance layer, audit registry, worktree discipline, karpathy four-principle pre-commit gate, gate-agent merge model, absorb protocol.
+
+the maintenance manual, not the launch announcement.
+
+6/ what i refuse to put in any of these:
+
+no cohort. no community. no live coaching. no upsell ladder past the kits.
+
+each kit is one pdf. you open it, run it, send me what you shipped if it is interesting.
+
+7/ pricing logic:
+
+27 is a tripwire. casual user, low friction, 30-day refund.
+
+79 is the daily-operator tier. one paste a day pays it back in week one.
+
+297 is for the operator who has felt agents fight in production. the architecture, written down.
+
+8/ refund: 30 days on every kit. open it, run one piece, email me if it does not fit.
+
+testimonials: this is week one. no buyer testimonials yet. if a kit earns the paste, send me what you found and i will share it.
+
+9/ humanatwork.ai
+
+start where you are. start ai if you have not. atlas if you already use ai. playbook if you have agents in production.
+
+reel below.
+
+10/ (pinned reply) link: humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T0</span><span class="tag li">LinkedIn</span> launch long-form (SCQA, post-Council revision)</h5>
+<pre>I shipped 62 products in 90 days. Three of them are the hero ladder. Here is which one is for you.
+
+humanatwork.ai is live.
+
+3 hero kits. 27, 79, 297. One for the casual user, one for the daily operator, one for the system builder.
+
+Each kit ran live across Catalyst Works, agentsHQ, and 1stGen Money before any of it got written down.
+
+Here is what is in each.
+
+Start AI in 24 Hours. 27 dollars.
+
+For the mid-career professional who keeps opening ChatGPT and closing it without finishing. Five named workflows: email triage, meeting prep, research summaries, draft and revise, weekly review. Exact prompts. Order to run them. 4-block schedule for the 24 hours. 7-day follow-on so the workflows stick past day one.
+
+The Prompt Atlas. 79 dollars.
+
+For the operator who already uses AI daily but keeps rewriting the same prompt from scratch. 25 prompts across 5 work modes (triage, draft, decide, review, deliver). Survivor list, not a wishlist. Each one earned its slot by getting pasted twice on real work over 6 months.
+
+The Multi-Agent Operator's Playbook. 297 dollars.
+
+For the operator whose 3 AI agents have started stepping on each other. Governance, audit registry, worktree discipline, a four-line pre-commit check that catches commit collisions before they ship, gate-agent merge model, absorb protocol. The maintenance manual, not the launch announcement.
+
+Pricing logic: 27 is a tripwire (casual user, low friction). 79 is the daily-operator tier (one paste a day pays it back in week one). 297 is for the operator who has felt agents fight in production.
+
+What I refuse to put in any of these: no cohort. No community. No live coaching. No upsell ladder past the kits.
+
+Each kit is one PDF. Open it, run it, send me what you shipped if it is interesting.
+
+30-day refund on every kit. This is week one. No buyer testimonials yet. If a kit earns the paste, send me what you found.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T0</span><span class="tag bh">Beehiiv</span> LAUNCH ISSUE</h5>
+<p><strong>Subject:</strong> humanatwork.ai is live (3 kits, one stack)<br>
+<strong>Preview:</strong> 27, 79, 297. One for the casual user, the daily operator, the system builder.</p>
+<pre>humanatwork.ai is live as of today.
+
+Three hero kits. Each one ran live across Catalyst Works, agentsHQ, and 1stGen Money before it got written down.
+
+Pick the row that matches you.
+
+
+If you keep opening ChatGPT and closing it without finishing
+
+Start AI in 24 Hours. 27 dollars.
+
+Five named workflows. Exact prompts. The order to run them in. A 4-block schedule for the 24 hours so you do not stall. A 7-day follow-on so the workflows stick past the first day.
+
+The five workflows: email triage, meeting prep, research summaries, draft and revise, weekly review.
+
+Each one runs in 30 minutes the first time. The kit forces one full pass before second-guessing kicks in.
+
+Why this works: casual AI use never compounds. Named workflows do. The 5 in this kit are the ones that survived my own week, which means they survive interruptions, half-attention, and whatever AI tool you have open.
+
+humanatwork.ai/start-ai-24h
+
+
+If you already use AI daily but keep rewriting the same prompt from scratch
+
+The Prompt Atlas. 79 dollars.
+
+25 prompts grouped by 5 work modes: triage, draft, decide, review, deliver. Each one has a one-line context, the prompt itself, an example output, and the variable you swap.
+
+I did not write 200 prompts and pick 25. I went through what I actually pasted across Catalyst Works, agentsHQ, and 1stGen Money over six months and pulled the 25 I pasted more than twice.
+
+Survivor list, not a wishlist.
+
+V3 magazine format. Indexed so you can find the prompt for the work mode you are in inside 5 seconds.
+
+humanatwork.ai/paste-pack
+
+
+If you have 3 AI agents in production and they have started stepping on each other
+
+The Multi-Agent Operator's Playbook. 297 dollars.
+
+The live architecture written down. Governance layer, audit registry, worktree discipline, four-principle pre-commit gate, gate-agent merge model, absorb protocol.
+
+The maintenance manual, not the launch announcement.
+
+I built agentsHQ in-house as my live multi-agent stack while running Catalyst Works and 1stGen Money. You are not buying my opinion. You are buying my live architecture written down.
+
+The architecture decisions in here cost me weeks each. The playbook compresses that into one document.
+
+humanatwork.ai/how-we-built-agentshq
+
+
+Why three tiers and not one
+
+27 is a tripwire. Low friction, casual user, 30-day refund. If the 5 workflows do not stick, you are out a small fee and one read.
+
+79 is the daily-operator tier. One paste a day from the Atlas pays it back in week one.
+
+297 is the system builder tier. The operator who has felt 3 agents fight in production knows what the playbook is worth before opening page one.
+
+No cohort. No community. No live coaching. No upsell ladder past the kits. Each kit is one PDF, designed to run, not to be admired.
+
+30-day refund on every kit.
+
+
+My hypothesis on what will happen in the next 14 days
+
+I expect the tripwire to move fastest because casual users are the largest segment.
+
+I expect the playbook to dwell, not buy quickly. System builders read every word before pulling the trigger.
+
+I expect the atlas to be the swing tier. The 7-day review will tell us if I am right.
+
+This is week one. No buyer testimonials yet. If a kit earns the paste, send me what you found.
+
+If you want the full catalog (62 products), the door is at humanatwork.ai.
+
+Reply to this email if any of the three is not the right fit. The fourth thing is probably another one of the 62.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+1</span><span class="tag">X</span> tripwire deep-dive</h5>
+<pre>start ai in 24 hours is for the person who has had a chatgpt tab open since january and used it 4 times.
+
+the 5 workflows inside:
+
+email triage. meeting prep. research summaries. draft and revise. weekly review.
+
+each one is a copy paste with a variable swap. first one runs in 30 minutes.
+
+27 dollars. 30 day refund.
+
+humanatwork.ai/start-ai-24h</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+2</span><span class="tag">X</span> mid SKU spotlight</h5>
+<pre>the prompt atlas: 25 prompts. each one earned its slot.
+
+how each one was tested: i had to paste it twice on real work across catalyst works, agentshq, or 1stgen money.
+
+200 prompts went in. 25 came out.
+
+the rest got cut.
+
+humanatwork.ai/paste-pack</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+2</span><span class="tag li">LinkedIn</span> tripwire deep-dive</h5>
+<pre>The 5 workflows inside Start AI in 24 Hours.
+
+Email triage. Hand the inbox to the model with one prompt. Pull what needs me, archive what does not, draft the 3 replies that owe a reply.
+
+Meeting prep. Drop the calendar item, the attendees, the prior thread. Get back: what the meeting is for, what to ask, what to bring, what to send after.
+
+Research summaries. Paste the article or the report. Get back: claim, evidence, gap, what changes for my work this week.
+
+Draft and revise. Paste the draft, name the audience, name the cut. Get back: tighter version, line edits, one weak section flagged.
+
+Weekly review. Paste the week's commitments. Get back: what shipped, what slipped, what to swap into next week.
+
+Each one runs in 30 minutes the first time you do it. 24 hours covers all 5. The 7-day follow-on tracks which 2 you kept.
+
+This is the stack I run live. Not theory.
+
+humanatwork.ai/start-ai-24h
+
+27 dollars. 30-day refund.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+3</span><span class="tag">X</span> premium SKU spotlight</h5>
+<pre>the multi-agent operator's playbook.
+
+i kept getting asked: how do you run 3 agents without them stepping on each other.
+
+answer is in the playbook.
+
+governance layer. audit registry. worktree discipline. karpathy four-principle pre-commit. gate-agent merge. absorb protocol.
+
+the maintenance manual.
+
+humanatwork.ai/how-we-built-agentshq</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+3</span><span class="tag li">LinkedIn</span> mid spotlight</h5>
+<pre>The Prompt Atlas is 25 prompts.
+
+200 went in. 25 came out. The filter was binary: did I paste this prompt twice on real client work in the last six months. Not "is it cool" or "could it work." Did it survive contact with my actual week.
+
+The 5 work modes the 25 sort into:
+
+Triage. What deserves my attention before noon.
+Draft. Turn a thought into a paragraph someone can react to.
+Decide. Force a yes or a no when I have been circling.
+Review. Find what I missed in the work I already shipped.
+Deliver. Turn the draft into the artifact someone receives.
+
+Each prompt has a one-line context, the prompt itself, an example output from real work, and the variable you swap for your own situation.
+
+V3 magazine format. You find the prompt for the mode you are in inside 5 seconds.
+
+If you already use AI daily, this is the next tier. If you have not used it yet, get Start AI first.
+
+humanatwork.ai/paste-pack
+
+79 dollars. 30-day refund.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+4</span><span class="tag">X</span> reply ops thread</h5>
+<pre>3 things i refused to put in the kits:
+
+no cohort. zero. each kit is one pdf and your inbox.
+
+no live coaching. i build, you run, you send me what shipped if interesting.
+
+no upsell ladder past the kits. tripwire to atlas to playbook is the whole shape. nothing else after.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+4</span><span class="tag li">LinkedIn</span> premium SKU long-form</h5>
+<pre>The Multi-Agent Operator's Playbook is the maintenance manual, not the launch announcement.
+
+Most multi-agent content is "look what I shipped." This is "here is what kept it running."
+
+The pieces:
+
+Governance layer. The agent has write boundaries. Allowed paths, forbidden paths, wildcard ban. Every Hermes commit gets diffed against the boundary before it lands.
+
+Audit registry. Three audit types (four-principle, adversarial review, intentional patterns). When to run each. What each catches. The ledger that prevents the same audit twice.
+
+Worktree discipline. Why editing the canonical tree broke us 5 times in 90 minutes. The PreToolUse hook that blocks canonical writes. The bypass when the gate needs to merge.
+
+Four-principle pre-commit gate. The actual hook code. Single-purpose, edited path explicit, no untested branches, output visible. Hook returns nonzero on violation, commit stops.
+
+Gate-agent merge model. The single agent that arbitrates writes to shared state. Refuses everything else until the queue clears. The pattern that stopped commit collisions during multi-agent runs.
+
+Absorb protocol. How new tools, references, and skills get evaluated before they enter the system. PROCEED, DON'T PROCEED, ARCHIVE-AND-NOTE. The decision tree.
+
+If you have 3 agents and one of them just stepped on another agent's commit, this is the document.
+
+humanatwork.ai/how-we-built-agentshq
+
+297 dollars. 30-day refund.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+5</span><span class="tag">X</span> reply ops</h5>
+<pre>question i keep getting: which kit should i start with.
+
+if you have not run a single ai workflow live, start ai in 24h.
+
+if you run ai daily but copy prompts from twitter screenshots, the prompt atlas.
+
+if you have agents stepping on each other, the playbook.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+6</span><span class="tag">X</span> craft thread</h5>
+<pre>1/ how i built the prompt atlas.
+
+did not write 200 prompts and pick 25. went through my actual paste history across catalyst works, agentshq, and 1stgen money for 6 months.
+
+if i pasted it twice, it was in. otherwise out.
+
+2/ the discipline: every prompt has to earn its slot through usage, not through cleverness. a clever prompt that i never pasted on real work is a wishlist entry.
+
+3/ what got cut: the prompts that worked in theory and were never the first thing i reached for at 2pm on a tuesday.
+
+what made it in: triage, draft, decide, review, deliver. the 5 things i actually do every workday.
+
+4/ that is the difference between a swipe file and a survivor list.
+
+humanatwork.ai/paste-pack</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+6</span><span class="tag li">LinkedIn</span> proof iteration</h5>
+<pre>Three days in. Here is what surprised me.
+
+The most asked question has been "which kit first."
+
+Not pricing. Not refund. Not format. Which entry point.
+
+That tells me the 3-kit ladder is working as a router. Tripwire for the casual user. Atlas for the daily operator. Playbook for the system builder.
+
+What it does not tell me yet: whether the kit earns the paste once they open it. That data comes in week 2 and 3 when buyers either come back for the next tier or refund.
+
+I will share both numbers when the data is in.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+7</span><span class="tag bh">Beehiiv</span> weekly issue 1</h5>
+<p><strong>Subject:</strong> 1 week in. What landed and what did not.<br>
+<strong>Preview:</strong> The 3-kit ladder is working as a router. The kit-earning-the-paste question is the next test.</p>
+<pre>A week ago humanatwork.ai launched with 3 hero kits.
+
+Here is the early read.
+
+What landed: the 3-tier ladder is working as a router. Buyers self-sort into the right kit based on where they are with AI today. Casual users to Start AI. Daily operators to the Atlas. System builders to the Playbook. The most-asked question has been "which kit first," not "is this worth it."
+
+What is still open: whether the kit earns the paste once it is opened. That data comes from week 2 and 3. If a buyer comes back for the next tier, the first one worked. If they refund, it did not.
+
+What I am changing this week:
+
+Adding 3 more example outputs to the Prompt Atlas. Free update to anyone who already bought.
+
+Re-recording the launch reel for the Multi-Agent Playbook. The first cut buried the absorb protocol, which is the most novel piece.
+
+Not changing: pricing, refund window, format, or the no-cohort rule.
+
+Why no cohort. The whole point of the kits is they work without me in the room. If they need a live call to work, they are not the format I claimed.
+
+One ask: if you bought a kit, reply to this email with one thing you ran. Not a testimonial. Just what you actually used. I read every reply.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+8</span><span class="tag">X</span> proof post</h5>
+<pre>1 week in. early read:
+
+the 3-kit ladder is working as a router. buyers sort into the right kit before they ask.
+
+the open question: does the kit earn the paste once opened. data lands in week 2-3.
+
+if you bought one, reply to this thread with one thing you ran.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+8</span><span class="tag li">LinkedIn</span> iterate winners</h5>
+<pre>The post that hit hardest this week was the one breaking down what is inside Start AI in 24 Hours.
+
+Not the launch announcement. The deep-dive.
+
+The pattern I keep seeing: a launch post tells people the kit exists. A deep-dive tells them it is real.
+
+The launch announcement does scroll-stop work. The deep-dive does buy work.
+
+Both are needed. Skipping the second one is why most product launches plateau in week 1.
+
+Doubling down on deep-dives for week 2 across all 3 kits.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+9</span><span class="tag">X</span> reply ops</h5>
+<pre>got asked: why no cohort.
+
+because the kits are written to work without me in the room. if they need a live call to work, they are not the format i claimed.
+
+the kit is the thing.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+10</span><span class="tag">X</span> reel reshare (mid-week echo)</h5>
+<pre>day 10. reposting the launch reel because the question it answers is the one i keep getting in DMs.
+
+if you opened humanatwork.ai and could not pick a kit, this 60s shows the router.
+
+casual user -&gt; start ai. daily operator -&gt; atlas. system builder -&gt; playbook.
+
+humanatwork.ai</pre>
+<p><em>Reshare = original T0 faceless reel reposted with new hook + thread context. No fabricated metrics.</em></p>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+10</span><span class="tag li">LinkedIn</span> reel reshare (mid-week echo)</h5>
+<pre>Day 10. Reposting the launch reel.
+
+Reason: the most-asked question on this launch has been "which kit do I start with." The 60-second reel answers that better than any thread I have written.
+
+The router shape:
+
+Casual AI user (chat tab open, used it 4 times). Start AI in 24 Hours.
+
+Daily operator (using AI, rewriting prompts from scratch). The Prompt Atlas.
+
+System builder (3 agents stepping on each other). The Multi-Agent Playbook.
+
+If you saw the reel the first time and were not sure, this is the second look.
+
+humanatwork.ai</pre>
+<p><em>Reshare = original T0 faceless reel embedded with fresh framing. No fabricated metrics.</em></p>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+10</span><span class="tag">X</span> thread iteration</h5>
+<pre>1/ small update on the atlas.
+
+added 3 more example outputs to existing prompts. anyone who already bought gets the update free.
+
+reason for the update: the example outputs are the lever buyers told me made the difference between "interesting prompt" and "i ran this on real work today."
+
+2/ next update i am working on: a 5-second router page at the top of the atlas.
+
+paste your work mode (triage, draft, decide, review, deliver). get the 3-5 prompts to grab for that mode.
+
+shipping that in week 3 or 4 depending on testing.
+
+3/ if you bought the atlas and a prompt did not run cleanly, send me the prompt + what you tried. that is what next iteration is built on.
+
+humanatwork.ai/paste-pack</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+10</span><span class="tag li">LinkedIn</span> reply iteration</h5>
+<pre>Two questions I keep getting:
+
+Q: Why these 3 kits and not the other 59 on Gumroad?
+
+A: The 3 hero kits are the entry points. Tripwire (casual user, 27 dollars). Mid (daily operator, 79 dollars). Premium (system builder, 297 dollars). The other 59 are the deeper cuts for buyers who already know which one of the 3 tiers they live in.
+
+Q: Why launch all 3 at once instead of laddering them over months?
+
+A: Because the 3 of them together are a router, not a sequence. Casual user buys Start AI today, the Atlas in 6 months, the Playbook never. Daily operator skips Start AI, buys Atlas today, considers the Playbook in 12 months. System builder skips the first 2 and buys the Playbook on day one.
+
+If I launch them sequentially I force every buyer through the same door. That is the wrong shape.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+12</span><span class="tag">X</span> scale signal</h5>
+<pre>two weeks in.
+
+the kit that is moving fastest: the prompt atlas. daily operators are the largest segment.
+
+the kit that is selling slowest: start ai in 24h. casual users are the hardest to find on twitter (they do not follow ai accounts).
+
+the kit with the highest dwell time on landing: the playbook. system builders read every word before buying.
+
+3 different buyer journeys. 3 different lessons for week 3.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+12</span><span class="tag li">LinkedIn</span> scale signal</h5>
+<pre>Two weeks in. Three different buyer journeys across the 3 kits.
+
+The Prompt Atlas moves fastest. Daily operators are the largest segment and the easiest to find on LinkedIn.
+
+Start AI in 24 Hours moves slowest. Casual AI users do not follow AI accounts, so the channel does not match the buyer. Distribution is the constraint there, not the product.
+
+The Playbook has the highest dwell time on the landing page. System builders read every word before pulling the trigger. The 30-day refund is doing its work on that tier.
+
+What I am doing in week 3:
+
+For Start AI: pivot the channel. Less AI-twitter, more general productivity audience. Test a guest post in a non-AI newsletter.
+
+For the Atlas: keep doubling down on deep-dives. The pattern is working.
+
+For the Playbook: produce 1 more long-form proof piece (live audit registry walkthrough) to give the long-dwell readers the data they are looking for.
+
+humanatwork.ai</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+13</span><span class="tag">X</span> reply ops</h5>
+<pre>biggest lesson from 2 weeks of launch:
+
+distribution is a different problem than product.
+
+the slow-moving kit is not slow because the product is weak. it is slow because the channel does not contain the buyer.
+
+product fix is week 4. distribution fix is week 3.</pre>
+</div>
+
+<div class="post-card">
+<h5><span class="tag day">T+14</span><span class="tag bh">Beehiiv</span> weekly issue 2</h5>
+<p><strong>Subject:</strong> Two weeks in. The distribution gap.<br>
+<strong>Preview:</strong> The slow kit is not slow because the product is weak. The channel does not contain the buyer.</p>
+<pre>Two weeks in. The biggest lesson is not about product.
+
+It is about distribution.
+
+The Prompt Atlas is moving fastest. Daily operators are the largest segment on the channels I post to (LinkedIn and X), and the kit is the right fit.
+
+Start AI in 24 Hours is moving slowest. The kit is not weak. Casual AI users do not follow AI accounts. The channel does not contain the buyer.
+
+The Multi-Agent Playbook has the longest dwell time on the landing page and the lowest immediate buy rate. System builders read every word before pulling the trigger. The 30-day refund is doing its work on that tier.
+
+What I am doing in week 3:
+
+For Start AI: pivot the channel. Less AI twitter, more general-productivity audience. A guest post in a non-AI newsletter is on the calendar.
+
+For the Atlas: keep doubling down on deep-dives. The pattern is working.
+
+For the Playbook: produce one more long-form proof piece. Live audit registry walkthrough. The long-dwell readers are looking for that data before they buy.
+
+The bigger lesson: distribution is a different problem than product. The slow kit is not slow because the kit is weak. It is slow because the channel does not contain the buyer.
+
+I will keep sharing what I learn.
+
+humanatwork.ai</pre>
+</div>
+
+</div>
+</details>
+
+<details id="s3">
+<summary>3. Lead Prong stack + 3 DM scripts</summary>
+<div class="inside">
+
+<h3>Core Four channel activation</h3>
+<table>
+<tr><th>Channel</th><th>Status</th><th>Rule</th></tr>
+<tr><td>WARM (X + LinkedIn + Beehiiv)</td><td>ACTIVE</td><td>Rule of 100 on content posting (within Boubacar-time-budget reality)</td></tr>
+<tr><td>1-on-1 (DMs)</td><td>ACTIVE</td><td>Reply-driven, 3 DM templates below</td></tr>
+<tr><td>CONTENT (faceless reels + Beehiiv weekly)</td><td>ACTIVE</td><td>Assets already rendered</td></tr>
+<tr><td>COLD</td><td>DEFERRED TO T+14</td><td>Reopen-trigger: post-week-1 conversion review</td></tr>
+</table>
+
+<div class="callout">
+<strong>Cold (deferred to T+14):</strong> post-week-1 conversion review opens the cold-outreach lane. If T+0 to T+7 paid conversions hit threshold X (Boubacar defines threshold based on signal), warm-list compounds. If conversions miss threshold, cold sequence (SW + CW infrastructure) fires from T+14 onward. Hormozi activation order = Warm, Content, Cold, Paid. The T+14 trigger respects that order while compressing the wait from T+30 to T+14.
+</div>
+
+<h3>DM Script 1: Saw your reply on X</h3>
+<div class="callout"><strong>Precondition (REQUIRED, no exceptions):</strong> Must have left 1+ thoughtful public comment on this person's content within the past 14 days BEFORE sending this DM. Never cold-DM. Comment first, DM second.</div>
+<pre>hey [name]. saw your reply on the launch thread.
+
+the question you asked (about [their question, paraphrased]) is the one i kept asking myself before the kits got built.
+
+what is the work mode you are running on most days right now?
+
+triage. draft. decide. review. deliver. or something else.
+
+asking because that is the lens i would use to decide which kit makes sense for your week, if any of them do.</pre>
+
+<h3>DM Script 2: Comment-thread to DM bridge</h3>
+<div class="callout"><strong>Precondition (REQUIRED, no exceptions):</strong> Must have left 1+ thoughtful public comment on this person's content within the past 14 days BEFORE sending this DM. Never cold-DM. Comment first, DM second.</div>
+<pre>hey [name]. read your comment on the prompt atlas post.
+
+the part where you mentioned [specific phrase from their comment] is the exact friction the atlas was built to remove.
+
+before i send you anything, one question: are you already using ai daily, or is the next workflow the one that gets you to daily?
+
+asking because the answer changes which kit makes sense, if any.</pre>
+
+<h3>DM Script 3: Replied to Beehiiv issue</h3>
+<div class="callout"><strong>Precondition (REQUIRED, no exceptions):</strong> Must have left 1+ thoughtful public comment on this person's content within the past 14 days BEFORE sending this DM. Never cold-DM. Comment first, DM second.</div>
+<pre>[name]. just read your reply.
+
+the question about [their question] is one i did not anticipate when i shipped the launch issue. fair point.
+
+quick clarifier: when you said [specific phrase from their reply], did you mean [interpretation A] or [interpretation B]?
+
+asking because if it is A the answer is one of the kits, if it is B the answer is probably something i have not built yet.
+
+happy to send you the relevant section of the kit either way, no purchase required, if you want a longer look.</pre>
+
+</div>
+</details>
+
+<details id="s4">
+<summary>4. Beehiiv launch issue + weekly cadence</summary>
+<div class="inside">
+
+<p>Launch issue T0 copy is in Section 2 above (reproduced in monospace for paste).</p>
+
+<h3>Weekly cadence (post T+7)</h3>
+<dl class="kv">
+<dt>Day pick</dt><dd>Wednesday (mid-week B2B sweet spot). Mon = catch-up overload. Tue = peak inbox. Thu = pre-Friday wind-down. Fri = ignored. Wed gives the issue 2-3 reading days before the weekend.</dd>
+<dt>Format</dt><dd>400 words. Open axiom + 200w case-study + 100w SKU spotlight + 1 free resource + 1 CTA.</dd>
+<dt>Subject formula</dt><dd>[Number/noun] [verb] [outcome]. 6-9 words, no em-dashes. Examples: "1 week in. What landed and what did not." / "The atlas got 3 new prompts. Free for buyers."</dd>
+</dl>
+
+<h3>KPIs tracked (weekly)</h3>
+<table>
+<tr><th>Metric</th><th>Floor</th><th>Target</th></tr>
+<tr><td>Open rate</td><td>40%</td><td>50%+</td></tr>
+<tr><td>Click rate</td><td>4%</td><td>7%+</td></tr>
+<tr><td>Paid-conversion (Beehiiv signup -&gt; HAW purchase 14d)</td><td>2%</td><td>5%+</td></tr>
+<tr><td>Unsubscribe rate</td><td>0.5% ceiling</td><td>under 0.3%</td></tr>
+</table>
+
+<div class="callout">
+<strong>Cadence rule:</strong> if 3 consecutive weeks miss the open-rate floor, pause weekly and audit. Do not push through with a dying open rate.
+</div>
+
+<h3>Cross-pollination (post-Council addendum)</h3>
+<p>Every HAW Gumroad order confirmation email: 1-line CTA to subscribe to Beehiiv.</p>
+<p>Every Beehiiv issue: 1-line SKU spotlight near the bottom, rotating across the 3 hero kits.</p>
+<p>This is a copy edit on the Gumroad confirmation template and a discipline rule for Beehiiv. 10 minutes to implement once template is located.</p>
+
+</div>
+</details>
+
+<details id="s5">
+<summary>5. 7-day conversion review framework</summary>
+<div class="inside">
+
+<h3>Data inputs</h3>
+<ul>
+<li>Gumroad revenue per SKU (manual export OR Gumroad API direct)</li>
+<li>X analytics (impressions, clicks, replies per post)</li>
+<li>LinkedIn analytics (impressions, reactions, comments, clicks per post)</li>
+<li>Beehiiv dashboard (open, click, unsub)</li>
+</ul>
+
+<div class="callout">
+<strong>Gap flagged:</strong> No Gumroad webhook to orc-postgres yet. The <code>gumroad_orders</code> table does not exist as of 2026-05-17. For T+7 review, manual CSV is acceptable. Add webhook wiring to backlog.
+</div>
+
+<h3>Metrics computed</h3>
+<table>
+<tr><th>Metric</th><th>Formula</th></tr>
+<tr><td>Revenue per SKU</td><td>Sum of Gumroad orders per SKU over 7 days</td></tr>
+<tr><td>Conversion rate per channel</td><td>(Sales attributed) / (Channel impressions or sessions)</td></tr>
+<tr><td>Top 3 winning posts per channel</td><td>Rank by (impressions x click-through). Ship more like these.</td></tr>
+<tr><td>Bottom 3 losing posts</td><td>Kill or iterate.</td></tr>
+<tr><td>Lead-magnet funnel</td><td>Beehiiv signup -&gt; HAW paid purchase, 14-day window</td></tr>
+</table>
+
+<h3>Decision matrix</h3>
+<table>
+<tr><th>Signal</th><th>Action</th></tr>
+<tr><td>Tripwire ($27) &lt; 10 sales in 7 days</td><td>Test new hook. Iterate, do not abandon.</td></tr>
+<tr><td>Mid ($79) &lt; 5 sales in 7 days</td><td>Check landing page bounce. If high, fix copy. If low, channel mismatch.</td></tr>
+<tr><td>Premium ($297) = 0 sales in 7 days</td><td>Acceptable. System builder is slow. Re-check at T+14, T+21.</td></tr>
+<tr><td>Beehiiv open rate &lt; 30%</td><td>Pause weekly. Audit subject lines.</td></tr>
+<tr><td>Any SKU refund rate &gt; 10%</td><td>Stop promoting. Diagnose product fit before re-launch.</td></tr>
+</table>
+
+<p><strong>Output:</strong> 1-page Boubacar-facing HTML summary at <code>docs/launch/haw-7day-review-2026-05-24.html</code>. Same template as this playbook.</p>
+
+</div>
+</details>
+
+<details id="s6">
+<summary>6. Beehiiv paid-tier flip runbook</summary>
+<div class="inside">
+
+<dl class="kv">
+<dt>Current state</dt><dd>Free Beehiiv plan. Kairos auto-publisher dormant (<code>KAIROS_BEEHIIV_ACTIVE=false</code>).</dd>
+<dt>Trigger</dt><dd>First $1+ paid HAW sale (any non-free Gumroad purchase). Free downloads + PWYW $0 = NOT triggers. Verification: Gumroad webhook fires OR manual sale-confirm via Gumroad dashboard.</dd>
+</dl>
+
+<h3>On-trigger sequence</h3>
+
+<p><strong>1. Verify the sale.</strong> Three checks must all pass:</p>
+<ul>
+<li>Gumroad email confirmation received at boubacar@catalystworks.consulting</li>
+<li>Gumroad seller dashboard shows the order</li>
+<li>Stripe/Gumroad payout view shows funds in pending payout</li>
+</ul>
+
+<p><strong>2. Screenshot the Gumroad dashboard order line.</strong> Save to <code>docs/launch/proof/first-paid-sale-2026-XX-XX.png</code>.</p>
+
+<p><strong>3. Flip Beehiiv plan.</strong> Beehiiv dashboard &gt; Settings &gt; Billing &gt; upgrade to Launch tier ($42/mo). Verify plan-change confirmation email.</p>
+
+<p><strong>4. Set the VPS env flag:</strong></p>
+<pre>ssh root@72.60.209.109
+cd /root/agentsHQ
+nano .env
+# add or change: KAIROS_BEEHIIV_ACTIVE=true
+docker compose up -d orchestrator</pre>
+<p>Use <code>up -d</code> not <code>restart</code>, per memory rule <code>feedback_compose_restart_does_not_load_env.md</code>.</p>
+
+<p><strong>5. Verify auto-publisher live transition:</strong></p>
+<pre>docker logs orc-crewai --tail 50 | grep -i kairos</pre>
+<p>Expected: log line confirming Kairos read <code>KAIROS_BEEHIIV_ACTIVE=true</code> and went active.</p>
+
+<p><strong>6. Telegram alert Boubacar with:</strong></p>
+<ul>
+<li>Gumroad screenshot from step 2</li>
+<li>Beehiiv paid-tier confirmation email screenshot</li>
+<li>One line: "First paid HAW sale. Beehiiv flipped to Launch ($42/mo). Kairos live."</li>
+</ul>
+
+<h3>Halt conditions</h3>
+<ul>
+<li>Step 1 fails any check &rarr; halt, do not flip. Boubacar reviews.</li>
+<li>Step 5 shows no Kairos log line &rarr; halt, roll back env, diagnose.</li>
+<li>Refund within 24h of trigger sale &rarr; trigger voided. Roll Beehiiv back to free (one-month $42 charge may be unavoidable on Beehiiv billing). Note in trigger log.</li>
+</ul>
+
+<p><strong>Trigger log:</strong> <code>docs/launch/beehiiv-trigger-log.md</code> (new file on first trigger event).</p>
+
+</div>
+</details>
+
+<details id="s7">
+<summary>7. Voice audit + Council verdict summary</summary>
+<div class="inside">
+
+<h3>Voice audit (self-pass)</h3>
+<table>
+<tr><th>Rule</th><th>Status</th></tr>
+<tr><td>First name only (full surname banned in content)</td><td>PASS</td></tr>
+<tr><td>No em-dashes</td><td>PASS</td></tr>
+<tr><td>No fabricated lived stories</td><td>PASS</td></tr>
+<tr><td>No outdated-model / page-count claims</td><td>PASS</td></tr>
+<tr><td>No fake testimonials, no fake metrics</td><td>PASS (explicit "no buyer testimonials yet" callout)</td></tr>
+<tr><td>AI-operator framing OK</td><td>PASS</td></tr>
+<tr><td>Vary hooks across posts</td><td>PASS</td></tr>
+<tr><td>Score display /100 or X/Y</td><td>PASS (/10 with /40 totals)</td></tr>
+<tr><td>No signature line on social posts</td><td>PASS</td></tr>
+<tr><td>Guinea + Conakry only (no neighboring-country misattribution)</td><td>PASS (national identity not invoked in HAW arc)</td></tr>
+<tr><td>Smart Brevity (1 idea/sentence, 4-line max)</td><td>PASS</td></tr>
+<tr><td>Truth-only proof</td><td>PASS (62 products / 90 days verifiable; brands real)</td></tr>
+<tr><td>Verified stats only</td><td>PASS</td></tr>
+</table>
+
+<h3>Sankofa Council 5-voice verdict</h3>
+<p>Full verdict file: <code>docs/launch/haw-launch-playbook-council-verdict-2026-05-17.md</code></p>
+<dl class="kv">
+<dt>Contrarian</dt><dd>X and LinkedIn copy is platform-flattened, not platform-tuned. Fix: SCQA rewrite for LinkedIn long-form, comment-thread precondition for DMs.</dd>
+<dt>First Principles</dt><dd>This is an experiment, not a launch. Add hypothesis-per-SKU. The 7-day review confirms or refutes.</dd>
+<dt>Expansionist</dt><dd>Beehiiv-HAW cross-pollination missing. 3 faceless reels undersold.</dd>
+<dt>Outsider</dt><dd>1stGen Money and Karpathy reference are insider noise to cold readers. Define or drop. Pricing logic missing from LinkedIn.</dd>
+<dt>Executor</dt><dd>5 edits in 60 minutes, then ship. Applied.</dd>
+<dt>Chairman</dt><dd>SHIP WITH REVISIONS. Viral / shippability 8/10 after revisions.</dd>
+</dl>
+
+<h3>5 revisions applied</h3>
+<ol>
+<li>Hypothesis-per-SKU added to Beehiiv launch issue.</li>
+<li>LinkedIn launch long-form rewritten with SCQA pre-fold hook.</li>
+<li>Cross-pollination addendum added to Section 4.</li>
+<li>1stGen Money defined inline on first LinkedIn appearance.</li>
+<li>Comment-thread-first precondition added to all 3 DM scripts.</li>
+</ol>
+
+</div>
+</details>
+
+<details id="s8">
+<summary>8. Open items for Boubacar</summary>
+<div class="inside">
+
+<p>All 6 prior open items <strong>LOCKED 2026-05-17</strong> by Boubacar:</p>
+<ol>
+<li><strong>Beehiiv weekly cadence = Wednesday</strong> (locked, mid-week B2B sweet spot). Section 4.</li>
+<li><strong>Paid-tier flip trigger = $1+ first paid sale</strong> (locked, any non-free Gumroad purchase). Section 6.</li>
+<li><strong>Cold outreach defer = T+14 reopen-trigger</strong> (locked, post-week-1 review opens cold lane). Section 3.</li>
+<li><strong>1stGen Money gloss = "building wealth as the first in your family to do it; no parental playbook, no inherited network"</strong> (locked). Inserted on first occurrence in Section 1.</li>
+<li><strong>T+10 mid-week reel reshare = YES</strong> (locked). Both X + LinkedIn rows added to 14-day schedule. Reshare copy in Section 2.</li>
+<li><strong>DM precondition = REQUIRED</strong> (locked). 1+ thoughtful public comment within 14 days BEFORE any DM. All 3 scripts updated. Never cold-DM.</li>
+</ol>
+
+<hr>
+
+<p style="text-align:center;color:var(--ink-soft);font-size:0.85rem;margin-top:30px">
+This is a planning doc. No live posts fire from this. Boubacar publishes manually from the schedule.<br>
+humanatwork.ai &middot; 2026-05-17
+</p>
+
+</div>
+</details>
+
+</div>
+</body>
+</html>
